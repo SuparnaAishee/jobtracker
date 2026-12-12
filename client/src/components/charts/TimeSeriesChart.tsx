@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { TimePoint } from '../../api/stats';
 
 interface Props {
@@ -5,6 +6,7 @@ interface Props {
 }
 
 export function TimeSeriesChart({ points }: Props) {
+  const [hover, setHover] = useState<number | null>(null);
   const W = 600;
   const H = 180;
   const padX = 32;
@@ -55,11 +57,59 @@ export function TimeSeriesChart({ points }: Props) {
       <path d={areaPath} fill="url(#ts-fill)" />
       <path d={linePath} fill="none" stroke="rgb(139 92 246)" strokeWidth="2" />
 
-      {coords.map((c) => (
-        <g key={c.p.weekStartIso}>
-          <circle cx={c.x} cy={c.y} r="3" fill="rgb(139 92 246)" />
-          <title>{`Week of ${c.p.weekStartIso}: ${c.p.count}`}</title>
-        </g>
+      {hover !== null && (
+        <line
+          x1={coords[hover].x}
+          x2={coords[hover].x}
+          y1={padY}
+          y2={padY + innerH}
+          stroke="rgb(139 92 246)"
+          strokeOpacity="0.35"
+          strokeDasharray="3 3"
+        />
+      )}
+
+      {coords.map((c, i) => (
+        <circle
+          key={c.p.weekStartIso}
+          cx={c.x}
+          cy={c.y}
+          r={hover === i ? 5 : 3}
+          fill="rgb(139 92 246)"
+          stroke="white"
+          strokeWidth={hover === i ? 2 : 0}
+          className="transition-all duration-150"
+        />
+      ))}
+
+      {hover !== null && (() => {
+        const c = coords[hover];
+        const label = `${c.p.count} ${c.p.count === 1 ? 'app' : 'apps'} · wk of ${new Date(c.p.weekStartIso).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}`;
+        const w = label.length * 5.6 + 16;
+        const x = Math.min(Math.max(c.x - w / 2, 2), W - w - 2);
+        const y = c.y - 34 < 0 ? c.y + 10 : c.y - 34;
+        return (
+          <g pointerEvents="none">
+            <rect x={x} y={y} width={w} height="22" rx="5" fill="rgb(15 23 42)" opacity="0.92" />
+            <text x={x + w / 2} y={y + 15} textAnchor="middle" fontSize="10.5" fill="white">
+              {label}
+            </text>
+          </g>
+        );
+      })()}
+
+      {/* Invisible hit columns so hovering anywhere near a week shows its value */}
+      {coords.map((c, i) => (
+        <rect
+          key={c.p.weekStartIso + 'h'}
+          x={c.x - stepX / 2}
+          y={0}
+          width={stepX}
+          height={H}
+          fill="transparent"
+          onMouseEnter={() => setHover(i)}
+          onMouseLeave={() => setHover(null)}
+        />
       ))}
 
       {coords.map((c, i) => {

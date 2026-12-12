@@ -37,6 +37,7 @@ public class ExceptionHandlingMiddleware
                 new ValidationProblemDetails(vex.Errors)
                 {
                     Title = "Validation failed",
+                    Detail = string.Join(" ", vex.Errors.SelectMany(e => e.Value)),
                     Status = (int)HttpStatusCode.BadRequest,
                     Type = "https://tools.ietf.org/html/rfc7231#section-6.5.1"
                 } as ProblemDetails),
@@ -87,6 +88,8 @@ public class ExceptionHandlingMiddleware
         context.Response.StatusCode = (int)status;
 
         var options = new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
-        await context.Response.WriteAsync(JsonSerializer.Serialize(problem, options));
+        // Serialize by runtime type: ValidationProblemDetails' `errors` would be
+        // dropped if serialized as the declared base type ProblemDetails.
+        await context.Response.WriteAsync(JsonSerializer.Serialize(problem, problem.GetType(), options));
     }
 }

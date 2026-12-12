@@ -8,6 +8,9 @@ import { ApplicationStatus, StatusLabels, type JobApplication, type StatsRespons
 import { HttpError } from '../api/client';
 import { buildConnection, startWithRetry, type ApplicationChangedEvent } from '../realtime/notificationsHub';
 import { useAuth } from '../auth/AuthContext';
+import { StatusStrip } from '../components/StatusStrip';
+import { ChatIcon, SendIcon, TrophyIcon, XCircleIcon } from '../components/icons';
+import { StatusHex, companyHue } from '../lib/statusColors';
 
 export function DashboardPage() {
   const [items, setItems] = useState<JobApplication[]>([]);
@@ -184,24 +187,42 @@ export function DashboardPage() {
 
       <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {[
-          { s: ApplicationStatus.Applied, ring: 'before:bg-blue-500' },
-          { s: ApplicationStatus.Interviewing, ring: 'before:bg-violet-500' },
-          { s: ApplicationStatus.Offer, ring: 'before:bg-emerald-500' },
-          { s: ApplicationStatus.Rejected, ring: 'before:bg-rose-500' }
-        ].map(({ s, ring }) => (
-          <div
-            key={s}
-            className={`card relative overflow-hidden p-4 before:absolute before:inset-y-0 before:left-0 before:w-1 ${ring}`}
-          >
-            <div className="text-xs font-medium uppercase tracking-wide text-ink-500 dark:text-ink-400">
-              {StatusLabels[s]}
-            </div>
-            <div className="mt-1 text-2xl font-semibold tabular-nums text-ink-900 dark:text-ink-50">
-              {statusCount(s)}
-            </div>
-          </div>
-        ))}
+          { s: ApplicationStatus.Applied, icon: <SendIcon /> },
+          { s: ApplicationStatus.Interviewing, icon: <ChatIcon /> },
+          { s: ApplicationStatus.Offer, icon: <TrophyIcon /> },
+          { s: ApplicationStatus.Rejected, icon: <XCircleIcon /> }
+        ].map(({ s, icon }) => {
+          const active = statusFilter === s;
+          return (
+            <button
+              key={s}
+              onClick={() => setStatusFilter(active ? '' : s)}
+              aria-pressed={active}
+              className={`card group flex items-center gap-3 p-4 text-left transition-shadow hover:shadow-lift ${
+                active ? 'ring-2 ring-offset-2 ring-offset-ink-50 dark:ring-offset-ink-950' : ''
+              }`}
+              style={active ? ({ ['--tw-ring-color' as string]: StatusHex[s] }) : undefined}
+            >
+              <span
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg transition-transform group-hover:scale-105"
+                style={{ background: `${StatusHex[s]}1f`, color: StatusHex[s] }}
+              >
+                {icon}
+              </span>
+              <span>
+                <span className="block text-xs font-medium text-ink-500 dark:text-ink-400">
+                  {StatusLabels[s]}
+                </span>
+                <span className="block text-2xl font-semibold tabular-nums text-ink-900 dark:text-ink-50">
+                  {statusCount(s)}
+                </span>
+              </span>
+            </button>
+          );
+        })}
       </div>
+
+      {stats && <StatusStrip stats={stats} active={statusFilter} onSelect={setStatusFilter} />}
 
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <input
@@ -255,15 +276,28 @@ export function DashboardPage() {
             ) : items.length === 0 ? (
               <tr>
                 <td colSpan={7} className="px-5 py-16 text-center">
-                  <div className="mx-auto mb-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-accent-50 text-accent-600 dark:bg-accent-500/10 dark:text-accent-400">
-                    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path d="M12 5v14M5 12h14" strokeLinecap="round" />
-                    </svg>
-                  </div>
-                  <div className="text-ink-700 dark:text-ink-200">No applications yet.</div>
-                  <div className="mt-1 text-sm text-ink-500 dark:text-ink-400">
-                    Click <b className="font-medium text-ink-900 dark:text-ink-100">New application</b> to add your first one.
-                  </div>
+                  <EmptyIllustration />
+                  {search || statusFilter !== '' ? (
+                    <>
+                      <div className="text-ink-700 dark:text-ink-200">Nothing matches this filter.</div>
+                      <button
+                        onClick={() => {
+                          setSearch('');
+                          setStatusFilter('');
+                        }}
+                        className="mt-2 text-sm font-medium text-accent-600 hover:text-accent-700 dark:text-accent-400"
+                      >
+                        Clear filters
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <div className="text-ink-700 dark:text-ink-200">No applications yet.</div>
+                      <div className="mt-1 text-sm text-ink-500 dark:text-ink-400">
+                        Add one with <b className="font-medium text-ink-900 dark:text-ink-100">New application</b>, or bring in a spreadsheet with <b className="font-medium text-ink-900 dark:text-ink-100">Import CSV</b>.
+                      </div>
+                    </>
+                  )}
                 </td>
               </tr>
             ) : (
@@ -273,7 +307,10 @@ export function DashboardPage() {
                   className="transition-colors hover:bg-ink-50/60 dark:hover:bg-ink-850/60"
                 >
                   <td className="px-5 py-4 font-medium text-ink-900 dark:text-ink-100">
-                    {a.companyName || <span className="italic text-ink-400 dark:text-ink-500">No company</span>}
+                    <span className="flex items-center gap-3">
+                      <Monogram name={a.companyName} />
+                      {a.companyName || <span className="italic text-ink-400 dark:text-ink-500">No company</span>}
+                    </span>
                   </td>
                   <td className="px-5 py-4 text-ink-700 dark:text-ink-300">{a.position}</td>
                   <td className="px-5 py-4 text-ink-600 dark:text-ink-400">{a.location ?? '—'}</td>
@@ -323,4 +360,33 @@ function formatSalary(a: JobApplication): string {
   if (a.salaryMin != null && a.salaryMax != null)
     return `${fmt(a.salaryMin)} – ${fmt(a.salaryMax)}`;
   return fmt((a.salaryMin ?? a.salaryMax) as number);
+}
+
+function Monogram({ name }: { name: string }) {
+  const hue = companyHue(name || '?');
+  return (
+    <span
+      aria-hidden
+      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-semibold"
+      style={{ background: `hsl(${hue} 70% 50% / 0.14)`, color: `hsl(${hue} 60% 42%)` }}
+    >
+      {(name || '?').trim()[0]?.toUpperCase()}
+    </span>
+  );
+}
+
+/** A small stack of job cards waiting to be filed. */
+function EmptyIllustration() {
+  return (
+    <svg viewBox="0 0 160 96" className="mx-auto mb-4 h-24 w-40" aria-hidden>
+      <rect x="34" y="22" width="92" height="56" rx="8" className="fill-ink-100 dark:fill-ink-800" transform="rotate(-6 80 50)" />
+      <rect x="34" y="20" width="92" height="56" rx="8" className="fill-white stroke-ink-200 dark:fill-ink-900 dark:stroke-ink-700" strokeWidth="1.5" />
+      <rect x="44" y="30" width="18" height="18" rx="4" fill="#8b5cf6" opacity="0.2" />
+      <rect x="68" y="32" width="44" height="5" rx="2.5" className="fill-ink-200 dark:fill-ink-700" />
+      <rect x="68" y="41" width="30" height="4" rx="2" className="fill-ink-100 dark:fill-ink-800" />
+      <rect x="44" y="58" width="34" height="8" rx="4" fill="#3b82f6" opacity="0.25" />
+      <circle cx="128" cy="22" r="11" fill="#8b5cf6" />
+      <path d="M128 17v10M123 22h10" stroke="white" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  );
 }

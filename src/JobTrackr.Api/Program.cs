@@ -28,7 +28,7 @@ if (Environment.GetEnvironmentVariable("SUPABASE_DB_HOST") is { Length: > 0 } su
 
     builder.Configuration["ConnectionStrings:Postgres"] =
         $"Host={supabaseHost};Port={port};Database={db};Username={user};Password={password};" +
-        "SSL Mode=Require;Trust Server Certificate=true;Pooling=true;Maximum Pool Size=20";
+        "SSL Mode=Require;Trust Server Certificate=true;Pooling=true;Maximum Pool Size=10";
 }
 
 // Map Docker-Compose-style env vars (JWT_KEY, GEMINI_API_KEY, ...) onto the
@@ -87,7 +87,10 @@ if (!builder.Environment.IsEnvironment("Test"))
         .UseSimpleAssemblyNameTypeSerializer()
         .UseRecommendedSerializerSettings()
         .UsePostgreSqlStorage(o => o.UseNpgsqlConnection(pgConn)));
-    builder.Services.AddHangfireServer();
+    // Supabase's session pooler caps clients at 15. Hangfire defaults to
+    // min(cores * 5, 20) workers, each polling Postgres, which starves API
+    // requests of connections. This app's jobs are light, so 2 is plenty.
+    builder.Services.AddHangfireServer(o => o.WorkerCount = 2);
 }
 builder.Services.PostConfigure<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme, options =>
 {
