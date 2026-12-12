@@ -4,23 +4,27 @@ import { useAuth } from '../auth/AuthContext';
 import { HttpError } from '../api/client';
 import { ThemeToggle } from '../components/ThemeToggle';
 
+// Shared demo account with sample data, so visitors can explore without signing up.
+// Override at build time with VITE_DEMO_EMAIL / VITE_DEMO_PASSWORD.
+const DEMO_EMAIL = import.meta.env.VITE_DEMO_EMAIL || 'diag11230@example.com';
+const DEMO_PASSWORD = import.meta.env.VITE_DEMO_PASSWORD || 'Passw0rd!23';
+
 export function LoginPage() {
   const { login, token, loading } = useAuth();
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
-  const [submitting, setSubmitting] = useState(false);
+  const [submitting, setSubmitting] = useState<'form' | 'demo' | null>(null);
 
   if (loading) return null;
   if (token) return <Navigate to="/dashboard" replace />;
 
-  const handle = async (e: FormEvent) => {
-    e.preventDefault();
+  const signIn = async (mail: string, pass: string, via: 'form' | 'demo') => {
     setError(null);
-    setSubmitting(true);
+    setSubmitting(via);
     try {
-      await login(email, password);
+      await login(mail, pass);
       navigate('/dashboard');
     } catch (err) {
       if (err instanceof HttpError) {
@@ -31,8 +35,20 @@ export function LoginPage() {
         setError('Login failed.');
       }
     } finally {
-      setSubmitting(false);
+      setSubmitting(null);
     }
+  };
+
+  const handle = (e: FormEvent) => {
+    e.preventDefault();
+    signIn(email, password, 'form');
+  };
+
+  const useDemo = () => {
+    // Show the credentials in the form so visitors can see what was used.
+    setEmail(DEMO_EMAIL);
+    setPassword(DEMO_PASSWORD);
+    signIn(DEMO_EMAIL, DEMO_PASSWORD, 'demo');
   };
 
   return (
@@ -63,10 +79,37 @@ export function LoginPage() {
             {error}
           </div>
         )}
-        <button type="submit" disabled={submitting} className="btn-primary w-full">
-          {submitting ? 'Signing in…' : 'Sign in'}
+        <button type="submit" disabled={submitting !== null} className="btn-primary w-full">
+          {submitting === 'form' ? 'Signing in…' : 'Sign in'}
         </button>
       </form>
+
+      <div className="my-5 flex items-center gap-3 text-xs text-ink-400">
+        <span className="h-px flex-1 bg-ink-200 dark:bg-ink-800" />
+        or
+        <span className="h-px flex-1 bg-ink-200 dark:bg-ink-800" />
+      </div>
+
+      <button
+        type="button"
+        onClick={useDemo}
+        disabled={submitting !== null}
+        className="group flex w-full items-center gap-3 rounded-lg border border-dashed border-accent-300 bg-accent-50/60 p-3 text-left transition-colors hover:border-accent-500 hover:bg-accent-50 disabled:opacity-60 dark:border-accent-500/40 dark:bg-accent-500/5 dark:hover:bg-accent-500/10"
+      >
+        <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent-600 text-white transition-transform group-hover:scale-105 dark:bg-accent-500">
+          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </span>
+        <span className="min-w-0">
+          <span className="block text-sm font-semibold text-ink-900 dark:text-ink-50">
+            {submitting === 'demo' ? 'Signing in to the demo…' : 'Try the demo account'}
+          </span>
+          <span className="block truncate text-xs text-ink-500 dark:text-ink-400">
+            {DEMO_EMAIL} · {DEMO_PASSWORD}
+          </span>
+        </span>
+      </button>
       <p className="mt-6 text-center text-sm text-ink-600 dark:text-ink-400">
         New here?{' '}
         <Link to="/register" className="font-medium text-ink-900 underline-offset-4 hover:underline dark:text-ink-100">
