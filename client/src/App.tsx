@@ -10,8 +10,11 @@ import { AssistantPage } from './pages/AssistantPage';
 import { PrepPage } from './pages/PrepPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { PublicProfilePage } from './pages/PublicProfilePage';
+import { useScrollReveal } from './components/Reveal';
 
 export default function App() {
+  // App-wide so every route's cards get revealed; CSS hides them until then.
+  useScrollReveal();
   return (
     <AuthProvider>
       <BrowserRouter>

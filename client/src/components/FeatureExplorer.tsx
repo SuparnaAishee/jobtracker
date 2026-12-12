@@ -76,7 +76,7 @@ export function FeatureExplorer() {
 
   return (
     <section className="mx-auto max-w-6xl px-6 py-20">
-      <div className="mb-10 text-center">
+      <div className="mb-10 text-center" data-reveal>
         <h2 className="text-balance text-3xl font-semibold tracking-tight text-ink-900 sm:text-4xl dark:text-ink-50">
           Everything you need to run a serious job search.
         </h2>
@@ -102,6 +102,7 @@ export function FeatureExplorer() {
                 key={item.id}
                 ref={(el) => (tabs.current[i] = el)}
                 role="tab"
+                data-reveal
                 id={`feat-tab-${item.id}`}
                 aria-selected={on}
                 aria-controls={`feat-panel-${item.id}`}

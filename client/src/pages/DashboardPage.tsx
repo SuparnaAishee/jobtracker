@@ -304,6 +304,7 @@ export function DashboardPage() {
               items.map((a) => (
                 <tr
                   key={a.id}
+                  data-reveal
                   className="transition-colors hover:bg-ink-50/60 dark:hover:bg-ink-850/60"
                 >
                   <td className="px-5 py-4 font-medium text-ink-900 dark:text-ink-100">

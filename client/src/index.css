@@ -164,3 +164,84 @@
     .tour-progress { display: none; }
   }
 }
+
+@layer utilities {
+  /* AI loop scenes */
+  .ai-scan { animation: aiScan 1.6s ease-in-out infinite; }
+  @keyframes aiScan {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(520%); }
+  }
+  .ai-chip {
+    background: rgb(148 163 184 / 0.15);
+    color: rgb(100 116 139);
+    animation: aiChip 400ms ease-out both;
+  }
+  @keyframes aiChip {
+    to {
+      background: color-mix(in srgb, var(--chip) 16%, transparent);
+      color: var(--chip);
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--chip) 40%, transparent);
+    }
+  }
+  .ai-pop { animation: aiPop 420ms cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+  @keyframes aiPop {
+    from { opacity: 0; transform: scale(0.3); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .ai-fan { animation: aiFan 600ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+  @keyframes aiFan {
+    from { opacity: 0; transform: translateX(-50%) translateY(16px) rotate(0deg); }
+    to { opacity: 1; transform: translateX(calc(-50% + var(--x))) rotate(var(--r)); }
+  }
+  .ai-gauge { animation: aiGauge 1100ms cubic-bezier(0.2, 0.8, 0.2, 1) 200ms both; }
+  @keyframes aiGauge {
+    from { stroke-dashoffset: var(--from); }
+    to { stroke-dashoffset: var(--to); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ai-scan { display: none; }
+    .ai-chip, .ai-pop, .ai-fan, .ai-gauge { animation-duration: 1ms; animation-delay: 0ms !important; }
+  }
+}
+
+@layer utilities {
+  /* Scroll reveal (see useScrollReveal). Hidden only once JS has opted in, so content never vanishes without it. */
+  html.js-reveal [data-reveal]:not(.is-revealed),
+  html.js-reveal .card:not(.is-revealed) {
+    opacity: 0;
+    transform: translateY(36px) scale(0.97);
+  }
+  html.js-reveal [data-reveal],
+  html.js-reveal .card {
+    transition: opacity 700ms cubic-bezier(0.2, 0.8, 0.2, 1), transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 200ms, border-color 200ms, background-color 200ms;
+  }
+
+  /* Parallax driven by --scroll (set by ScrollProgress) */
+  .parallax-slow { transform: translateY(calc(var(--scroll, 0) * 0.35px)); }
+  .fade-on-scroll { opacity: calc(1 - var(--scroll, 0) / 160); }
+
+  /* Scroll cue */
+  .scroll-dot { animation: scrollDot 1.6s ease-in-out infinite; }
+  @keyframes scrollDot {
+    0% { transform: translateY(0); opacity: 1; }
+    70% { transform: translateY(10px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 0; }
+  }
+
+  /* Tech stack marquee */
+  .marquee { animation: marquee 40s linear infinite; }
+  .marquee-reverse { animation-direction: reverse; }
+  .marquee-wrap:hover .marquee { animation-play-state: paused; }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html.js-reveal [data-reveal]:not(.is-revealed), html.js-reveal .card:not(.is-revealed) { opacity: 1; transform: none; }
+    .parallax-slow { transform: none; }
+    .scroll-dot, .marquee { animation: none; }
+  }
+}
