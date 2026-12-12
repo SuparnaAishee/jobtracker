@@ -207,8 +207,8 @@
 
 @layer utilities {
   /* Scroll reveal (see useScrollReveal). Hidden only once JS has opted in, so content never vanishes without it. */
-  html.js-reveal [data-reveal]:not(.is-revealed),
-  html.js-reveal .card:not(.is-revealed) {
+  html.js-reveal [data-reveal]:not([data-revealed]),
+  html.js-reveal .card:not([data-revealed]) {
     opacity: 0;
     transform: translateY(36px) scale(0.97);
   }
@@ -240,7 +240,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    html.js-reveal [data-reveal]:not(.is-revealed), html.js-reveal .card:not(.is-revealed) { opacity: 1; transform: none; }
+    html.js-reveal [data-reveal]:not([data-revealed]), html.js-reveal .card:not([data-revealed]) { opacity: 1; transform: none; }
     .parallax-slow { transform: none; }
     .scroll-dot, .marquee { animation: none; }
   }

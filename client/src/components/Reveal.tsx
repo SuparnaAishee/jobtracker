@@ -54,7 +54,9 @@ export function useScrollReveal() {
           });
         entering.forEach((el, i) => {
           el.style.transitionDelay = `${Math.min(i, 8) * STAGGER_MS}ms`;
-          el.classList.add('is-revealed');
+          // A data attribute, not a class: React rewrites className on re-render,
+          // which would wipe a class and hide the element again.
+          el.dataset.revealed = '1';
           io.unobserve(el);
           // Drop the delay afterwards so hover transitions stay snappy.
           setTimeout(() => (el.style.transitionDelay = ''), 900 + i * STAGGER_MS);
