@@ -285,9 +285,6 @@ export function AssistantPage() {
     <Layout>
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-accent-600 dark:text-accent-400">
-            AI assistant
-          </p>
           <h1 className="text-3xl font-semibold tracking-tight text-ink-900 dark:text-ink-50 sm:text-[2rem]">
             Tailor every application
           </h1>
@@ -327,7 +324,7 @@ export function AssistantPage() {
               <h2 className="text-sm font-semibold text-ink-900 dark:text-ink-50">
                 Your inputs
               </h2>
-              <span className="hidden text-[10px] font-medium uppercase tracking-wider text-ink-400 dark:text-ink-500 sm:block">
+              <span className="hidden text-xs font-medium text-ink-400 dark:text-ink-500 sm:block">
                 Step 1
               </span>
             </div>
@@ -664,7 +661,7 @@ function TailorTab({
 
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <span className="text-xs font-medium uppercase tracking-wide text-ink-500 dark:text-ink-400">
+          <span className="text-xs font-medium text-ink-500 dark:text-ink-400">
             Tailored resume
           </span>
           {edited && (
@@ -700,7 +697,7 @@ function TailorTab({
       {error && tailored && <ErrorBox message={error} />}
 
       <div className="rounded-lg border border-dashed border-ink-200 p-3 dark:border-ink-800">
-        <div className="mb-2 flex items-center gap-2 text-[11px] font-medium uppercase tracking-wide text-ink-500 dark:text-ink-400">
+        <div className="mb-2 flex items-center gap-2 text-xs font-medium text-ink-500 dark:text-ink-400">
           Refine with AI
           {refining && (
             <span className="inline-flex items-center gap-1 text-accent-600 dark:text-accent-400">
@@ -1008,7 +1005,7 @@ function CoverTab({
           </div>
 
           <div className="rounded-lg border border-dashed border-ink-200 p-3 dark:border-ink-800">
-            <div className="mb-2 text-[11px] font-medium uppercase tracking-wide text-ink-500 dark:text-ink-400">
+            <div className="mb-2 text-xs font-medium text-ink-500 dark:text-ink-400">
               Refine
             </div>
             <div className="mb-2 flex flex-wrap gap-1.5">
@@ -1241,7 +1238,7 @@ function AnalysisView({ a }: { a: assistant.AnalyzeJdResponse }) {
             <span className={`text-5xl font-semibold tabular-nums ${tone}`}>{a.fitScore}</span>
             <span className="text-sm text-ink-500 dark:text-ink-400">/ 100</span>
           </div>
-          <div className={`mt-1 text-xs font-medium uppercase tracking-wide ${tone}`}>{verdict}</div>
+          <div className={`mt-1 text-xs font-medium ${tone}`}>{verdict}</div>
         </div>
         <FitMeter score={a.fitScore} />
       </div>
@@ -1281,14 +1278,14 @@ function Section({ title, items, dot }: { title: string; items: string[]; dot: s
   if (items.length === 0) {
     return (
       <div>
-        <div className="mb-1 text-xs font-medium uppercase tracking-wide text-ink-500 dark:text-ink-400">{title}</div>
+        <div className="mb-1 text-xs font-medium text-ink-500 dark:text-ink-400">{title}</div>
         <p className="text-sm text-ink-400 dark:text-ink-500">— none —</p>
       </div>
     );
   }
   return (
     <div>
-      <div className="mb-1 text-xs font-medium uppercase tracking-wide text-ink-500 dark:text-ink-400">{title}</div>
+      <div className="mb-1 text-xs font-medium text-ink-500 dark:text-ink-400">{title}</div>
       <ul className="space-y-1.5 text-sm">
         {items.map((it, i) => (
           <li key={i} className="flex gap-2">
@@ -1305,7 +1302,7 @@ function KeywordCloud({ keywords }: { keywords: string[] }) {
   if (keywords.length === 0) return null;
   return (
     <div>
-      <div className="mb-2 text-xs font-medium uppercase tracking-wide text-ink-500 dark:text-ink-400">
+      <div className="mb-2 text-xs font-medium text-ink-500 dark:text-ink-400">
         Surface these keywords
       </div>
       <div className="flex flex-wrap gap-1.5">
@@ -1327,7 +1324,7 @@ function KeywordCloud({ keywords }: { keywords: string[] }) {
 function ChangeList({ changes }: { changes: string[] }) {
   return (
     <div className="rounded-md border border-emerald-200 bg-emerald-50/60 p-3 dark:border-emerald-500/20 dark:bg-emerald-500/5">
-      <div className="mb-2 flex items-center gap-1.5 text-xs font-medium uppercase tracking-wide text-emerald-700 dark:text-emerald-300">
+      <div className="mb-2 flex items-center gap-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-300">
         <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path d="M16.7 5.3a1 1 0 010 1.4l-7 7a1 1 0 01-1.4 0l-3-3a1 1 0 111.4-1.4L9 11.6l6.3-6.3a1 1 0 011.4 0z" /></svg>
         What changed
       </div>
@@ -1354,7 +1351,7 @@ function Field({
   return (
     <label className={`block ${className}`}>
       <div className="mb-1 flex items-baseline justify-between">
-        <span className="text-[11px] font-medium uppercase tracking-wide text-ink-500 dark:text-ink-400">{label}</span>
+        <span className="text-xs font-medium text-ink-500 dark:text-ink-400">{label}</span>
         {hint && <span className="text-[10px] text-ink-400 dark:text-ink-500">{hint}</span>}
       </div>
       {children}

@@ -222,7 +222,7 @@ function ModeCard({
       }
     >
       {active && (
-        <div className="absolute right-3 top-3 rounded-full bg-accent-500 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">
+        <div className="absolute right-3 top-3 rounded-full bg-accent-500 px-2 py-0.5 text-xs font-semibold text-white">
           Selected
         </div>
       )}
@@ -276,7 +276,7 @@ function FilterRow({
   return (
     <div>
       <div className="mb-2 flex items-baseline gap-2">
-        <span className="text-[11px] font-medium uppercase tracking-wide text-ink-500 dark:text-ink-400">
+        <span className="text-xs font-medium text-ink-500 dark:text-ink-400">
           {label}
         </span>
         {selected.length === 0 && (

@@ -5,7 +5,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+        display: ['"Bricolage Grotesque"', '"IBM Plex Sans"', 'system-ui', 'sans-serif'],
         mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
       },
       colors: {
@@ -23,6 +24,7 @@ export default {
           900: '#0f172a',
           950: '#020617'
         },
+        // Violet: the brand colour. Progress, primary actions, focus.
         accent: {
           50: '#f5f3ff',
           100: '#ede9fe',
@@ -35,20 +37,28 @@ export default {
           800: '#5b21b6',
           900: '#4c1d95',
           950: '#2e1065'
+        },
+        // Marigold: used sparingly for offers and the one highlight on a page.
+        marigold: {
+          100: '#fdf0d5',
+          300: '#f5cd7d',
+          400: '#efb655',
+          500: '#e9a23b',
+          600: '#c9811f',
+          700: '#9d6116'
         }
       },
       boxShadow: {
-        soft: '0 1px 2px 0 rgb(15 23 42 / 0.04), 0 1px 3px 0 rgb(15 23 42 / 0.06)',
-        lift: '0 4px 12px -2px rgb(15 23 42 / 0.08), 0 2px 4px -1px rgb(15 23 42 / 0.04)',
-        glow: '0 0 0 1px rgb(139 92 246 / 0.18), 0 8px 24px -8px rgb(139 92 246 / 0.4)'
+        soft: '0 1px 0 0 rgb(15 23 42 / 0.04), 0 1px 2px 0 rgb(15 23 42 / 0.05)',
+        lift: '0 12px 32px -12px rgb(15 23 42 / 0.18), 0 2px 6px -2px rgb(15 23 42 / 0.06)',
+        glow: '0 1px 0 0 rgb(255 255 255 / 0.12) inset, 0 1px 2px 0 rgb(46 16 101 / 0.35)',
+        board: '0 40px 80px -32px rgb(15 23 42 / 0.28), 0 0 0 1px rgb(15 23 42 / 0.06)'
       },
       backgroundImage: {
-        'dot-grid':
-          'radial-gradient(circle at 1px 1px, rgb(15 23 42 / 0.08) 1px, transparent 0)',
-        'dot-grid-dark':
-          'radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.05) 1px, transparent 0)',
-        'accent-glow':
-          'radial-gradient(60% 60% at 50% 0%, rgb(139 92 246 / 0.18) 0%, transparent 70%)'
+        // Kept as no-ops for any remaining references; the dot-grid and glow look was retired.
+        'dot-grid': 'none',
+        'dot-grid-dark': 'none',
+        'accent-glow': 'none'
       },
       backgroundSize: {
         'dot-grid': '24px 24px'

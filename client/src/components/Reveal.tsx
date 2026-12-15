@@ -26,8 +26,8 @@ export function useInView<T extends Element>(threshold = 0.2) {
   return [ref, inView] as const;
 }
 
-/** Elements that animate in as they scroll into view: anything tagged data-reveal, plus every .card. */
-const REVEAL_SELECTOR = '[data-reveal], .card';
+/** Elements that animate in as they scroll into view: anything tagged data-reveal. */
+const REVEAL_SELECTOR = '[data-reveal]';
 const STAGGER_MS = 90;
 
 /**
@@ -65,12 +65,16 @@ export function useScrollReveal() {
       { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
     );
 
+    // Tracked per observer, not on the element: StrictMode and hot reload tear the
+    // observer down and build a new one, which must re-observe the same elements.
+    const bound = new WeakSet<Element>();
+    const bind = (el: HTMLElement) => {
+      if (bound.has(el) || el.dataset.revealed) return;
+      bound.add(el);
+      io.observe(el);
+    };
     const scan = (node: ParentNode) => {
-      node.querySelectorAll<HTMLElement>(REVEAL_SELECTOR).forEach((el) => {
-        if (el.dataset.revealBound) return;
-        el.dataset.revealBound = '1';
-        io.observe(el);
-      });
+      node.querySelectorAll<HTMLElement>(REVEAL_SELECTOR).forEach(bind);
     };
     scan(document);
 
@@ -78,10 +82,7 @@ export function useScrollReveal() {
       for (const m of muts)
         m.addedNodes.forEach((n) => {
           if (!(n instanceof HTMLElement)) return;
-          if (n.matches(REVEAL_SELECTOR) && !n.dataset.revealBound) {
-            n.dataset.revealBound = '1';
-            io.observe(n);
-          }
+          if (n.matches(REVEAL_SELECTOR)) bind(n);
           scan(n);
         });
     });

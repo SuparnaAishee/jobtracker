@@ -36,9 +36,6 @@ export function ReviewScreen({ state, startNewSession, retryWeak }: Props) {
   return (
     <div className="space-y-6">
       <header>
-        <p className="mb-1 text-xs font-medium uppercase tracking-wider text-accent-600 dark:text-accent-400">
-          Review · {state.config.modeId === 'mock' ? 'Mock interview' : 'Practice'}
-        </p>
         <h1 className="text-3xl font-semibold tracking-tight text-ink-900 dark:text-ink-50">
           {totalScore >= 80 ? 'Strong showing.' : totalScore >= 60 ? 'Solid pass.' : totalScore >= 40 ? "There's a path here." : 'Lots to work on — that\'s the point.'}
         </h1>
@@ -86,7 +83,7 @@ export function ReviewScreen({ state, startNewSession, retryWeak }: Props) {
 function KpiCard({ label, value, suffix, tone }: { label: string; value: string; suffix?: string; tone: string }) {
   return (
     <div className="card p-5">
-      <div className="text-[11px] font-medium uppercase tracking-wide text-ink-500 dark:text-ink-400">{label}</div>
+      <div className="text-xs font-medium text-ink-500 dark:text-ink-400">{label}</div>
       <div className="mt-1 flex items-baseline gap-2">
         <span className={`text-3xl font-semibold tabular-nums ${tone}`}>{value}</span>
         {suffix && <span className="text-sm text-ink-500 dark:text-ink-400">{suffix}</span>}
@@ -195,7 +192,7 @@ function QuestionAccordion({ index, q }: { index: number; q: QuestionState }) {
 function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div>
-      <div className="mb-1 text-[11px] font-medium uppercase tracking-wide text-ink-500 dark:text-ink-400">
+      <div className="mb-1 text-xs font-medium text-ink-500 dark:text-ink-400">
         {title}
       </div>
       {children}

@@ -75,10 +75,10 @@ export function FeatureExplorer() {
   const f = FEATURES[active];
 
   return (
-    <section className="mx-auto max-w-6xl px-6 py-20">
-      <div className="mb-10 text-center" data-reveal>
-        <h2 className="text-balance text-3xl font-semibold tracking-tight text-ink-900 sm:text-4xl dark:text-ink-50">
-          Everything you need to run a serious job search.
+    <section id="features" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-20">
+      <div className="mb-10 max-w-2xl" data-reveal>
+        <h2 className="text-balance text-3xl font-semibold tracking-tight text-ink-900 sm:text-[2.75rem] sm:leading-[1.05] dark:text-ink-50">
+          Everything a serious job search needs, in one place.
         </h2>
         <p className="mt-3 text-base text-ink-600 dark:text-ink-400">Pick a feature and try it.</p>
       </div>

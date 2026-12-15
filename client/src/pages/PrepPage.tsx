@@ -243,9 +243,6 @@ export function PrepPage() {
 function Hero() {
   return (
     <div className="mb-8">
-      <p className="mb-1 text-xs font-medium uppercase tracking-wider text-accent-600 dark:text-accent-400">
-        Interview prep
-      </p>
       <h1 className="text-3xl font-semibold tracking-tight text-ink-900 dark:text-ink-50">
         Practice or simulate the real thing
       </h1>

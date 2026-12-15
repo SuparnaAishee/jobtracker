@@ -18,9 +18,6 @@ export function AnalyticsPage() {
   return (
     <Layout>
       <div className="mb-8">
-        <p className="mb-1 text-xs font-medium uppercase tracking-wider text-accent-600 dark:text-accent-400">
-          Analytics
-        </p>
         <h1 className="text-3xl font-semibold tracking-tight text-ink-900 dark:text-ink-50">
           Pipeline insights
         </h1>
@@ -56,21 +53,21 @@ export function AnalyticsPage() {
           />
 
           <div className="card p-6 lg:col-span-2">
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wide text-ink-500 dark:text-ink-400">
+            <h3 className="mb-4 text-base font-semibold text-ink-900 dark:text-ink-50">
               Pipeline funnel
             </h3>
             <FunnelChart funnel={data.funnel} />
           </div>
 
           <div className="card p-6">
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wide text-ink-500 dark:text-ink-400">
+            <h3 className="mb-4 text-base font-semibold text-ink-900 dark:text-ink-50">
               Status breakdown
             </h3>
             <StatusDonut items={data.byStatus} />
           </div>
 
           <div className="card p-6 lg:col-span-3">
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wide text-ink-500 dark:text-ink-400">
+            <h3 className="mb-4 text-base font-semibold text-ink-900 dark:text-ink-50">
               Applications per week
             </h3>
             <div className="text-ink-700 dark:text-ink-300">
@@ -99,7 +96,7 @@ function KpiCard({
   return (
     <div className="card p-6">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-medium uppercase tracking-wide text-ink-500 dark:text-ink-400">{label}</span>
+        <span className="text-xs font-medium text-ink-500 dark:text-ink-400">{label}</span>
         <span
           className="inline-flex h-9 w-9 items-center justify-center rounded-lg"
           style={{ background: `${tone}1f`, color: tone }}

@@ -167,7 +167,7 @@ export function BulkImportPanel({ onImported, onClose }: Props) {
 
               <div className="overflow-x-auto rounded-md border border-ink-100 dark:border-ink-800">
                 <table className="w-full text-left text-sm">
-                  <thead className="bg-ink-50 text-xs uppercase tracking-wide text-ink-500 dark:bg-ink-900/60 dark:text-ink-400">
+                  <thead className="bg-ink-50 text-xs text-ink-500 dark:bg-ink-900/60 dark:text-ink-400">
                     <tr>
                       <th className="px-4 py-2 font-medium">Company</th>
                       <th className="px-4 py-2 font-medium">Position</th>
@@ -225,7 +225,7 @@ function Stat({ label, value, tone }: { label: string; value: number; tone: 'eme
   };
   return (
     <div className="rounded-md border border-ink-100 px-4 py-2 dark:border-ink-800">
-      <div className="text-xs font-medium uppercase tracking-wide text-ink-500 dark:text-ink-400">{label}</div>
+      <div className="text-xs font-medium text-ink-500 dark:text-ink-400">{label}</div>
       <div className={`text-2xl font-semibold tabular-nums ${tones[tone]}`}>{value}</div>
     </div>
   );

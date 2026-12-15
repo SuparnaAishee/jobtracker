@@ -10,7 +10,7 @@ export function ThemeToggle() {
     <button
       onClick={() => setChoice(next)}
       title={`Theme: ${choice} (click for ${next})`}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-ink-200 bg-white text-ink-600 transition-colors hover:bg-ink-50 hover:text-ink-900 dark:border-ink-800 dark:bg-ink-900 dark:text-ink-400 dark:hover:bg-ink-850 dark:hover:text-ink-100"
+      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-ink-200 bg-white text-ink-600 shadow-soft transition-colors hover:bg-ink-50 hover:text-ink-900 dark:border-ink-800 dark:bg-ink-900 dark:text-ink-400 dark:hover:bg-ink-850 dark:hover:text-ink-100"
       aria-label="Toggle theme"
     >
       {choice === 'light' && <SunIcon />}

@@ -12,7 +12,7 @@ export function ApplicationContextPicker({ applications, selectedId, onPick, onC
   const selected = applications.find((a) => a.id === selectedId);
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <span className="text-xs font-medium uppercase tracking-wide text-ink-500 dark:text-ink-400">
+      <span className="text-xs font-medium text-ink-500 dark:text-ink-400">
         Working on
       </span>
       <div className="relative">

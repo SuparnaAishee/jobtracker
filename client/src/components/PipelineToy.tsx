@@ -103,7 +103,7 @@ export function PipelineToy() {
   return (
     <div className="relative mx-auto w-full max-w-3xl">
       <div
-        className="relative overflow-hidden rounded-2xl border border-ink-200 bg-white/80 p-2 shadow-lift backdrop-blur-sm dark:border-ink-800 dark:bg-ink-900/80"
+        className="relative overflow-hidden rounded-[1.25rem] border border-ink-200/80 bg-white p-2 shadow-board dark:border-ink-800 dark:bg-ink-900"
         style={{ height: HEADER_H + ROWS * ROW_H + 16 }}
       >
         {/* Columns */}
@@ -176,7 +176,7 @@ export function PipelineToy() {
               </span>
               <span
                 aria-hidden
-                className="ml-auto hidden shrink-0 text-ink-300 transition-transform group-hover:translate-x-0.5 group-hover:text-accent-500 md:block"
+                className="ml-auto hidden shrink-0 text-ink-300 transition-transform group-hover:translate-x-0.5 group-hover:text-accent-500 md:block lg:hidden 2xl:block"
               >
                 <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d={atOffer ? 'M3 8a5 5 0 1 0 1.5-3.5M3 3v2.5h2.5' : 'M6 3l5 5-5 5'} strokeLinecap="round" strokeLinejoin="round" />
@@ -205,7 +205,7 @@ export function PipelineToy() {
                   key={i}
                   className="burst-dot absolute h-1.5 w-1.5 rounded-full"
                   style={{
-                    background: i % 2 ? '#10b981' : '#8b5cf6',
+                    background: i % 2 ? '#E9A23B' : '#8b5cf6',
                     ['--dx' as string]: `${Math.cos(a) * r}px`,
                     ['--dy' as string]: `${Math.sin(a) * r}px`
                   }}

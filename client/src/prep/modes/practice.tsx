@@ -36,7 +36,7 @@ function PracticeRunning({ state, setQuestion, gradeOne, finishWithoutSubmit }: 
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-xs font-medium uppercase tracking-wider text-accent-600 dark:text-accent-400">
+          <p className="text-xs font-medium text-accent-600 dark:text-accent-400">
             Practice
           </p>
           <h1 className="text-2xl font-semibold tracking-tight text-ink-900 dark:text-ink-50">
@@ -162,7 +162,7 @@ function PracticeCard({
 
           {qs.showModelAnswer && (
             <div className="mt-3 rounded-md bg-ink-50 p-4 text-sm leading-relaxed text-ink-800 dark:bg-ink-950 dark:text-ink-200">
-              <div className="mb-1 text-[11px] font-medium uppercase tracking-wide text-ink-500 dark:text-ink-400">
+              <div className="mb-1 text-xs font-medium text-ink-500 dark:text-ink-400">
                 Model answer
               </div>
               {qs.feedback?.modelAnswer ?? (
@@ -182,7 +182,7 @@ function Section({ title, items, dot }: { title: string; items: string[]; dot: s
   if (items.length === 0) return null;
   return (
     <div className="mb-3">
-      <div className="mb-1 text-[11px] font-medium uppercase tracking-wide text-ink-500 dark:text-ink-400">
+      <div className="mb-1 text-xs font-medium text-ink-500 dark:text-ink-400">
         {title}
       </div>
       <ul className="space-y-1.5 text-sm">

@@ -3,11 +3,8 @@ import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import { HttpError } from '../api/client';
 import { ThemeToggle } from '../components/ThemeToggle';
-
-// Shared demo account with sample data, so visitors can explore without signing up.
-// Override at build time with VITE_DEMO_EMAIL / VITE_DEMO_PASSWORD.
-const DEMO_EMAIL = import.meta.env.VITE_DEMO_EMAIL || 'diag11230@example.com';
-const DEMO_PASSWORD = import.meta.env.VITE_DEMO_PASSWORD || 'Passw0rd!23';
+import { Logo } from '../components/Logo';
+import { DEMO_EMAIL, DEMO_PASSWORD } from '../auth/demo';
 
 export function LoginPage() {
   const { login, token, loading } = useAuth();
@@ -52,7 +49,7 @@ export function LoginPage() {
   };
 
   return (
-    <AuthShell title="Welcome back" subtitle="Sign in to your job-search workspace">
+    <AuthShell title="Sign in" subtitle="Pick up your job search where you left off.">
       <form onSubmit={handle} className="space-y-4">
         <Field label="Email">
           <input
@@ -94,9 +91,9 @@ export function LoginPage() {
         type="button"
         onClick={useDemo}
         disabled={submitting !== null}
-        className="group flex w-full items-center gap-3 rounded-lg border border-dashed border-accent-300 bg-accent-50/60 p-3 text-left transition-colors hover:border-accent-500 hover:bg-accent-50 disabled:opacity-60 dark:border-accent-500/40 dark:bg-accent-500/5 dark:hover:bg-accent-500/10"
+        className="group flex w-full items-center gap-3 rounded-xl border border-ink-200 bg-ink-50 p-3 text-left transition-colors hover:border-accent-400 hover:bg-accent-50 disabled:opacity-60 dark:border-ink-800 dark:bg-ink-900 dark:hover:border-accent-500/60 dark:hover:bg-accent-500/10"
       >
-        <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent-600 text-white transition-transform group-hover:scale-105 dark:bg-accent-500">
+        <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-marigold-400 text-ink-950">
           <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="M5 12h14M13 6l6 6-6 6" />
           </svg>
@@ -106,7 +103,7 @@ export function LoginPage() {
             {submitting === 'demo' ? 'Signing in to the demo…' : 'Try the demo account'}
           </span>
           <span className="block truncate text-xs text-ink-500 dark:text-ink-400">
-            {DEMO_EMAIL} · {DEMO_PASSWORD}
+            {DEMO_EMAIL}, password {DEMO_PASSWORD}
           </span>
         </span>
       </button>
@@ -130,31 +127,58 @@ export function AuthShell({
   children: React.ReactNode;
 }) {
   return (
-    <div className="relative min-h-screen bg-ink-50 transition-colors dark:bg-ink-950">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 bg-dot-grid bg-dot-grid opacity-60 dark:bg-dot-grid-dark"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[420px] bg-accent-glow"
-      />
-      <div className="absolute right-6 top-6">
-        <ThemeToggle />
-      </div>
-      <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-6 py-12">
-        <div className="mb-8 flex items-center gap-2">
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-gradient-to-br from-accent-500 to-accent-700 font-mono text-sm text-white shadow-glow">
-            JT
-          </span>
-          <span className="text-lg font-semibold tracking-tight">JobTrackr</span>
+    <div className="grid min-h-screen bg-white transition-colors dark:bg-ink-950 lg:grid-cols-[1fr_1fr]">
+      <div className="flex min-h-screen flex-col px-6 py-6 sm:px-10">
+        <div className="flex items-center justify-between">
+          <Logo />
+          <ThemeToggle />
         </div>
-        <h1 className="text-3xl font-semibold tracking-tight text-ink-900 dark:text-ink-50">
-          {title}
-        </h1>
-        <p className="mt-1 text-sm text-ink-600 dark:text-ink-400">{subtitle}</p>
-        <div className="card mt-8 p-6 animate-slide-up">{children}</div>
+        <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-12">
+          <h1 className="text-4xl font-semibold text-ink-900 dark:text-ink-50">{title}</h1>
+          <p className="mt-2 text-[15px] text-ink-600 dark:text-ink-400">{subtitle}</p>
+          <div className="mt-8 animate-slide-up">{children}</div>
+        </div>
       </div>
+      <AuthPanel />
+    </div>
+  );
+}
+
+const STEPS = ['Saved', 'Applied', 'Interview', 'Offer'];
+
+/** Decorative side panel: the logo's stepped path, drawn large with the stage names. */
+function AuthPanel() {
+  return (
+    <div className="relative hidden overflow-hidden bg-accent-700 p-12 text-white dark:bg-accent-900 lg:flex lg:flex-col lg:justify-between">
+      <p className="max-w-sm font-display text-3xl font-semibold leading-tight tracking-tight">
+        Every application, from saved to signed.
+      </p>
+      <svg viewBox="0 0 400 300" className="w-full max-w-lg" aria-hidden>
+        <path
+          d="M20 270 V210 H110 V150 H200 V90 H290 V40 H350"
+          fill="none"
+          stroke="currentColor"
+          strokeOpacity="0.35"
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        {STEPS.map((label, i) => {
+          const x = 20 + i * 90;
+          const y = 210 - i * 60 + (i === 3 ? 10 : 0);
+          return (
+            <g key={label}>
+              <circle cx={x} cy={y} r={i === 3 ? 9 : 5} fill={i === 3 ? '#E9A23B' : '#fff'} />
+              <text x={x + (i === 3 ? 16 : 12)} y={y - 12} fill="#fff" fillOpacity={i === 3 ? 1 : 0.75} fontSize="15" fontFamily="IBM Plex Sans, sans-serif">
+                {label}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+      <p className="max-w-sm text-sm leading-relaxed text-accent-100/80">
+        Track applications, score your fit against each job post, and practice the interview before it happens.
+      </p>
     </div>
   );
 }

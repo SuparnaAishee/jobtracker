@@ -88,7 +88,7 @@ function MockRunning({
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-xs font-medium uppercase tracking-wider text-accent-600 dark:text-accent-400">
+          <p className="text-xs font-medium text-accent-600 dark:text-accent-400">
             Mock interview
           </p>
           <h1 className="text-2xl font-semibold tracking-tight text-ink-900 dark:text-ink-50">
@@ -317,7 +317,7 @@ function ChipRow({
 }) {
   return (
     <div>
-      <div className="mb-2 text-[11px] font-medium uppercase tracking-wide text-ink-500 dark:text-ink-400">
+      <div className="mb-2 text-xs font-medium text-ink-500 dark:text-ink-400">
         {label}
       </div>
       <div className="flex flex-wrap gap-2">

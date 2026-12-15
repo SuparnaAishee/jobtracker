@@ -56,7 +56,7 @@ export function ResumePickerField({
     <div className="space-y-2">
       {showLabel ? (
         <div className="flex items-baseline justify-between">
-          <span className="text-[11px] font-medium uppercase tracking-wide text-ink-500 dark:text-ink-400">
+          <span className="text-xs font-medium text-ink-500 dark:text-ink-400">
             Your resume
           </span>
           {value && (

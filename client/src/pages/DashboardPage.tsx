@@ -115,9 +115,6 @@ export function DashboardPage() {
     <Layout>
       <div className="mb-8 flex flex-wrap items-end justify-between gap-6">
         <div>
-          <p className="mb-1 text-xs font-medium uppercase tracking-wider text-accent-600 dark:text-accent-400">
-            Pipeline
-          </p>
           <h1 className="text-3xl font-semibold tracking-tight text-ink-900 dark:text-ink-50">
             Your applications
           </h1>
@@ -255,7 +252,7 @@ export function DashboardPage() {
 
       <div className="card overflow-hidden">
         <table className="w-full text-left text-sm">
-          <thead className="bg-ink-50 text-xs uppercase tracking-wide text-ink-500 dark:bg-ink-900/60 dark:text-ink-400">
+          <thead className="bg-ink-50 text-xs text-ink-500 dark:bg-ink-900/60 dark:text-ink-400">
             <tr>
               <th className="px-5 py-3 font-medium">Company</th>
               <th className="px-5 py-3 font-medium">Position</th>
@@ -386,7 +383,7 @@ function EmptyIllustration() {
       <rect x="68" y="32" width="44" height="5" rx="2.5" className="fill-ink-200 dark:fill-ink-700" />
       <rect x="68" y="41" width="30" height="4" rx="2" className="fill-ink-100 dark:fill-ink-800" />
       <rect x="44" y="58" width="34" height="8" rx="4" fill="#3b82f6" opacity="0.25" />
-      <circle cx="128" cy="22" r="11" fill="#8b5cf6" />
+      <circle cx="128" cy="22" r="11" fill="#E9A23B" />
       <path d="M128 17v10M123 22h10" stroke="white" strokeWidth="2" strokeLinecap="round" />
     </svg>
   );

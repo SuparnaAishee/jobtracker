@@ -57,10 +57,10 @@ export function AiLoop() {
   const step = STEPS[active];
 
   return (
-    <section ref={ref} className="mx-auto max-w-6xl px-6 py-24">
+    <section ref={ref} id="how-it-works" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-24">
       <div className="grid items-center gap-16 lg:grid-cols-2">
         <div className="max-w-md">
-          <h2 data-reveal className="text-balance text-3xl font-semibold tracking-tight text-ink-900 sm:text-4xl dark:text-ink-50">
+          <h2 data-reveal className="text-balance text-3xl font-semibold tracking-tight text-ink-900 sm:text-[2.75rem] sm:leading-[1.05] dark:text-ink-50">
             Four AI helpers. One loop.
           </h2>
           <p className="mt-3 text-base text-ink-600 dark:text-ink-400">
