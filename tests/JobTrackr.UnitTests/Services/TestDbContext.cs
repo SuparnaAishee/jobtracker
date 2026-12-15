@@ -15,4 +15,5 @@ public class TestDbContext : DbContext, IApplicationDbContext
     public DbSet<PrepSession> PrepSessions => Set<PrepSession>();
     public DbSet<PrepQuestion> PrepQuestions => Set<PrepQuestion>();
     public DbSet<PrepAttempt> PrepAttempts => Set<PrepAttempt>();
+    public DbSet<Review> Reviews => Set<Review>();
 }

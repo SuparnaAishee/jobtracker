@@ -32,6 +32,7 @@ public static class DependencyInjection
 
         services.AddHttpContextAccessor();
         services.AddScoped<ICurrentUserService, CurrentUserService>();
+        services.AddSingleton<IReviewModerators, ReviewModerators>();
 
         services.AddSingleton<IPasswordHasher, PasswordHasher>();
 

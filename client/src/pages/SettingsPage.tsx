@@ -3,6 +3,8 @@ import { Layout } from '../components/Layout';
 import * as users from '../api/users';
 import * as resumes from '../api/resumes';
 import * as stats from '../api/stats';
+import * as reviewsApi from '../api/reviews';
+import { Stars } from '../components/Stars';
 import { HttpError } from '../api/client';
 import { ApplicationStatus } from '../types';
 import { StatusHex, companyHue } from '../lib/statusColors';
@@ -46,6 +48,7 @@ export function SettingsPage() {
       <div className="grid gap-6">
         {profile && <PublicProfileCard profile={profile} stats={myStats} onSaved={setProfile} />}
         <ResumesCard />
+        <ReviewsModerationCard />
       </div>
     </Layout>
   );
@@ -551,6 +554,143 @@ function FileTile({ name }: { name: string }) {
       <span className="absolute right-0 top-0 h-2.5 w-2.5 rounded-bl-md bg-white/40" />
       {t.label}
     </span>
+  );
+}
+
+/* --------------------------------------------------------------- reviews */
+
+type ReviewFilter = 'pending' | 'published';
+
+/** Approve, hide or delete reviews. Renders nothing unless this account is a moderator. */
+function ReviewsModerationCard() {
+  const [allowed, setAllowed] = useState(false);
+  const [items, setItems] = useState<reviewsApi.ModerationReview[] | null>(null);
+  const [filter, setFilter] = useState<ReviewFilter>('pending');
+  const [busy, setBusy] = useState<string | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState<string | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+
+  useEffect(() => {
+    reviewsApi
+      .moderationAccess()
+      .then(({ canModerate }) => {
+        setAllowed(canModerate);
+        if (canModerate) return reviewsApi.listForModeration().then(setItems);
+      })
+      .catch(() => {});
+  }, []);
+
+  if (!allowed) return null;
+
+  const pending = items?.filter((r) => !r.isApproved) ?? [];
+  const published = items?.filter((r) => r.isApproved) ?? [];
+  const shown = filter === 'pending' ? pending : published;
+
+  const run = async (id: string, action: () => Promise<reviewsApi.ModerationReview | void>) => {
+    setBusy(id);
+    setErr(null);
+    try {
+      const updated = await action();
+      setItems((list) =>
+        list ? (updated ? list.map((r) => (r.id === id ? updated : r)) : list.filter((r) => r.id !== id)) : list
+      );
+      setConfirmDelete(null);
+    } catch (e) {
+      setErr(errorText(e));
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const tab = (key: ReviewFilter, label: string, count: number) => (
+    <button
+      type="button"
+      role="tab"
+      aria-selected={filter === key}
+      onClick={() => setFilter(key)}
+      className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
+        filter === key
+          ? 'bg-white text-ink-900 shadow-soft dark:bg-ink-700 dark:text-ink-50'
+          : 'text-ink-600 hover:text-ink-900 dark:text-ink-400 dark:hover:text-ink-100'
+      }`}
+    >
+      {label} <span className="tabular text-ink-400">{count}</span>
+    </button>
+  );
+
+  return (
+    <section className="card p-6 sm:p-8" aria-labelledby="moderation-title">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 id="moderation-title" className="text-lg font-semibold text-ink-900 dark:text-ink-50">Reviews</h2>
+          <p className="mt-0.5 text-sm text-ink-500 dark:text-ink-400">
+            Reviews from the home page. Nothing appears there until you publish it.
+          </p>
+        </div>
+        <div role="tablist" aria-label="Review status" className="inline-flex gap-1 rounded-lg bg-ink-100 p-1 dark:bg-ink-850">
+          {tab('pending', 'Waiting', pending.length)}
+          {tab('published', 'Published', published.length)}
+        </div>
+      </div>
+
+      {err && <ErrorBox>{err}</ErrorBox>}
+
+      {!items ? (
+        <div className="h-24 animate-pulse rounded-xl bg-ink-100 dark:bg-ink-800" />
+      ) : shown.length === 0 ? (
+        <p className="rounded-xl border border-dashed border-ink-200 px-4 py-8 text-center text-sm text-ink-500 dark:border-ink-700 dark:text-ink-400">
+          {filter === 'pending' ? 'No reviews are waiting. New ones will show up here.' : 'Nothing is published yet.'}
+        </p>
+      ) : (
+        <ul className="divide-y divide-ink-200 dark:divide-ink-800">
+          {shown.map((r) => (
+            <li key={r.id} className="flex flex-col gap-4 py-5 first:pt-0 last:pb-0 sm:flex-row sm:items-start sm:justify-between">
+              <div className="min-w-0 max-w-2xl">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <Stars rating={r.rating} />
+                  <span className="text-sm font-semibold text-ink-900 dark:text-ink-50">{r.name}</span>
+                  {r.role && <span className="text-sm text-ink-500 dark:text-ink-400">{r.role}</span>}
+                  <span className="text-xs text-ink-400">{new Date(r.createdAt).toLocaleDateString()}</span>
+                </div>
+                <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-ink-700 dark:text-ink-300">{r.comment}</p>
+              </div>
+              <div className="flex shrink-0 gap-2">
+                {confirmDelete === r.id ? (
+                  <>
+                    <button type="button" className="btn-ghost" onClick={() => setConfirmDelete(null)} disabled={busy === r.id}>
+                      Keep
+                    </button>
+                    <button
+                      type="button"
+                      className="inline-flex items-center rounded-lg bg-rose-600 px-3 py-2 text-sm font-medium text-white hover:bg-rose-700 disabled:opacity-60"
+                      onClick={() => run(r.id, () => reviewsApi.remove(r.id))}
+                      disabled={busy === r.id}
+                    >
+                      Delete for good
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <button type="button" className="btn-ghost" onClick={() => setConfirmDelete(r.id)} disabled={busy === r.id}>
+                      Delete
+                    </button>
+                    {r.isApproved ? (
+                      <button type="button" className="btn-ghost" onClick={() => run(r.id, () => reviewsApi.hide(r.id))} disabled={busy === r.id}>
+                        Unpublish
+                      </button>
+                    ) : (
+                      <button type="button" className="btn-primary" onClick={() => run(r.id, () => reviewsApi.approve(r.id))} disabled={busy === r.id}>
+                        Publish
+                      </button>
+                    )}
+                  </>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
   );
 }
 

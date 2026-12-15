@@ -40,7 +40,7 @@ export function StageStory() {
   const stage = STAGES[active];
 
   return (
-    <section aria-labelledby="story-title" className="mx-auto max-w-6xl px-6 py-24">
+    <section id="stages" aria-labelledby="story-title" className="scroll-mt-20 mx-auto max-w-6xl px-6 py-24">
       <div className="max-w-2xl" data-reveal>
         <h2 id="story-title" className="text-3xl font-semibold text-ink-900 sm:text-[2.75rem] sm:leading-[1.05] dark:text-ink-50">
           From first search to signed offer.

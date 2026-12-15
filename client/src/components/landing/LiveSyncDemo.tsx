@@ -53,7 +53,7 @@ export function LiveSyncDemo() {
   };
 
   return (
-    <section aria-labelledby="sync-title" className="border-y border-ink-200/80 bg-white py-24 dark:border-ink-800 dark:bg-ink-900/40">
+    <section id="live-sync" aria-labelledby="sync-title" className="scroll-mt-20 border-y border-ink-200/80 bg-white py-24 dark:border-ink-800 dark:bg-ink-900/40">
       <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 lg:grid-cols-[1fr_1.4fr]">
         <div data-reveal>
           <h2 id="sync-title" className="text-3xl font-semibold text-ink-900 sm:text-[2.75rem] sm:leading-[1.05] dark:text-ink-50">

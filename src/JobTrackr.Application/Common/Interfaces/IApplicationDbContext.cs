@@ -12,6 +12,7 @@ public interface IApplicationDbContext
     DbSet<PrepSession> PrepSessions { get; }
     DbSet<PrepQuestion> PrepQuestions { get; }
     DbSet<PrepAttempt> PrepAttempts { get; }
+    DbSet<Review> Reviews { get; }
 
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
 }

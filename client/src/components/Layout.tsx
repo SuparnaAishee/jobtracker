@@ -1,4 +1,4 @@
-import { NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useEffect, useState, type ReactNode } from 'react';
 import { useAuth } from '../auth/AuthContext';
 import { ThemeToggle } from './ThemeToggle';
@@ -74,13 +74,16 @@ export function Layout({ children }: { children: ReactNode }) {
       {/* Desktop sidebar */}
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 flex-col border-r border-ink-200/80 bg-white dark:border-ink-800 dark:bg-ink-900/60 lg:flex">
         <div className="flex h-16 items-center px-5">
-          <Logo to="/dashboard" />
+          <Logo to="/" />
         </div>
         <nav aria-label="Main" className="flex-1 space-y-0.5 px-3 py-4">
           {NAV.map((item) => (
             <SideLink key={item.to} item={item} />
           ))}
         </nav>
+        <div className="px-3 pb-3">
+          <HomeLink />
+        </div>
         {user && (
           <div className="border-t border-ink-200/80 p-3 dark:border-ink-800">
             <div className="flex items-center gap-3 rounded-lg px-2 py-2">
@@ -107,7 +110,7 @@ export function Layout({ children }: { children: ReactNode }) {
       {/* Mobile top bar */}
       <header className="sticky top-0 z-30 border-b border-ink-200/80 bg-white/90 backdrop-blur-md dark:border-ink-800 dark:bg-ink-950/90 lg:hidden">
         <div className="flex h-14 items-center justify-between px-4">
-          <Logo to="/dashboard" size="sm" />
+          <Logo to="/" size="sm" />
           <div className="flex items-center gap-2">
             <ThemeToggle />
             <button
@@ -128,6 +131,7 @@ export function Layout({ children }: { children: ReactNode }) {
             {NAV.map((item) => (
               <SideLink key={item.to} item={item} />
             ))}
+            <HomeLink />
             {user && (
               <button
                 onClick={signOut}
@@ -178,5 +182,30 @@ function SideLink({ item }: { item: NavItem }) {
         </>
       )}
     </NavLink>
+  );
+}
+
+function HomeLink() {
+  return (
+    <Link
+      to="/"
+      className="group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-ink-600 transition-colors hover:bg-ink-100 hover:text-ink-900 dark:text-ink-400 dark:hover:bg-ink-850 dark:hover:text-ink-100"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        className="h-[18px] w-[18px] shrink-0 text-ink-400 group-hover:text-ink-600 dark:text-ink-500 dark:group-hover:text-ink-300"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden
+      >
+        <path d="M3 11.5 12 4l9 7.5" />
+        <path d="M5.5 9.5V20h13V9.5" />
+        <path d="M10 20v-5h4v5" />
+      </svg>
+      Home page
+    </Link>
   );
 }

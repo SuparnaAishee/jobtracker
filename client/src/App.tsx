@@ -10,6 +10,7 @@ import { AssistantPage } from './pages/AssistantPage';
 import { PrepPage } from './pages/PrepPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { PublicProfilePage } from './pages/PublicProfilePage';
+import { ReviewPage } from './pages/ReviewPage';
 import { useScrollReveal } from './components/Reveal';
 
 export default function App() {
@@ -23,6 +24,7 @@ export default function App() {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/u/:slug" element={<PublicProfilePage />} />
+          <Route path="/review" element={<ReviewPage />} />
           <Route
             path="/dashboard"
             element={

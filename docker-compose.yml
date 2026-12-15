@@ -20,6 +20,7 @@ services:
       Gemini__MaxOutputTokens: ${GEMINI_MAX_OUTPUT_TOKENS}
       Gemini__Temperature: ${GEMINI_TEMPERATURE}
       Storage__Root: ${STORAGE_ROOT}
+      REVIEW_ADMIN_EMAILS: ${REVIEW_ADMIN_EMAILS:-}
     volumes:
       - jobtrackr-uploads:${STORAGE_ROOT}
     ports:

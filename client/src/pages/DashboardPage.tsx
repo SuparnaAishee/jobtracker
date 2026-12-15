@@ -9,12 +9,16 @@ import { HttpError } from '../api/client';
 import { buildConnection, startWithRetry, type ApplicationChangedEvent } from '../realtime/notificationsHub';
 import { useAuth } from '../auth/AuthContext';
 import { StatusStrip } from '../components/StatusStrip';
+import { Pagination } from '../components/Pagination';
 import { ChatIcon, SendIcon, TrophyIcon, XCircleIcon } from '../components/icons';
 import { StatusHex, companyHue } from '../lib/statusColors';
 
 export function DashboardPage() {
   const [items, setItems] = useState<JobApplication[]>([]);
   const [total, setTotal] = useState(0);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
+  const [totalPages, setTotalPages] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [search, setSearch] = useState('');
@@ -24,6 +28,7 @@ export function DashboardPage() {
   const [editing, setEditing] = useState<JobApplication | null>(null);
   const [liveBadge, setLiveBadge] = useState<string | null>(null);
   const liveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const tableTop = useRef<HTMLDivElement | null>(null);
   const [stats, setStats] = useState<StatsResponse | null>(null);
   const { token } = useAuth();
 
@@ -34,16 +39,28 @@ export function DashboardPage() {
       const result = await api.list({
         search: search || undefined,
         status: statusFilter === '' ? undefined : statusFilter,
-        pageSize: 50
+        page,
+        pageSize
       });
+      // Deleting the last row on the final page leaves it empty: step back a page.
+      if (result.items.length === 0 && page > 1 && result.totalPages > 0) {
+        setPage(Math.min(page - 1, result.totalPages));
+        return;
+      }
       setItems(result.items);
       setTotal(result.totalItems);
+      setTotalPages(result.totalPages);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to load.');
     } finally {
       setLoading(false);
     }
-  }, [search, statusFilter]);
+  }, [search, statusFilter, page, pageSize]);
+
+  // A new search, filter or page size starts again from the first page.
+  useEffect(() => {
+    setPage(1);
+  }, [search, statusFilter, pageSize]);
 
   // Stats reflect the full pipeline, not the filtered/paginated table — so
   // they're fetched independently and refreshed only when applications change.
@@ -250,7 +267,7 @@ export function DashboardPage() {
         </div>
       )}
 
-      <div className="card overflow-hidden">
+      <div ref={tableTop} className="card scroll-mt-24 overflow-hidden">
         <table className="w-full text-left text-sm">
           <thead className="bg-ink-50 text-xs text-ink-500 dark:bg-ink-900/60 dark:text-ink-400">
             <tr>
@@ -301,7 +318,6 @@ export function DashboardPage() {
               items.map((a) => (
                 <tr
                   key={a.id}
-                  data-reveal
                   className="transition-colors hover:bg-ink-50/60 dark:hover:bg-ink-850/60"
                 >
                   <td className="px-5 py-4 font-medium text-ink-900 dark:text-ink-100">
@@ -346,6 +362,17 @@ export function DashboardPage() {
             )}
           </tbody>
         </table>
+        <Pagination
+          page={page}
+          pageSize={pageSize}
+          totalItems={total}
+          totalPages={totalPages}
+          onPageChange={(p) => {
+            setPage(p);
+            tableTop.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }}
+          onPageSizeChange={setPageSize}
+        />
       </div>
     </Layout>
   );

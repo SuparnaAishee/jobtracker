@@ -18,11 +18,11 @@ export function LogoMark({ className = 'h-7 w-7' }: { className?: string }) {
   );
 }
 
-export function Logo({ to = '/', size = 'md' }: { to?: string; size?: 'sm' | 'md' }) {
+export function Logo({ to = '/', size = 'md', inverted = false }: { to?: string; size?: 'sm' | 'md'; inverted?: boolean }) {
   return (
     <Link
       to={to}
-      className="inline-flex items-center gap-2.5 rounded-md text-ink-900 dark:text-ink-50"
+      className={`inline-flex items-center gap-2.5 rounded-md ${inverted ? 'text-white' : 'text-ink-900 dark:text-ink-50'}`}
       aria-label="JobTrackr home"
     >
       <LogoMark className={size === 'sm' ? 'h-6 w-6' : 'h-7 w-7'} />

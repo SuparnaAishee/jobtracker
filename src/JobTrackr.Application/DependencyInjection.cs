@@ -2,6 +2,7 @@ using FluentValidation;
 using JobTrackr.Application.Auth.Services;
 using JobTrackr.Application.JobApplications.Services;
 using JobTrackr.Application.Resumes.Services;
+using JobTrackr.Application.Reviews.Services;
 using JobTrackr.Application.Users.Services;
 using Microsoft.Extensions.DependencyInjection;
 using System.Reflection;
@@ -18,6 +19,7 @@ public static class DependencyInjection
         services.AddScoped<IJobApplicationService, JobApplicationService>();
         services.AddScoped<IUserProfileService, UserProfileService>();
         services.AddScoped<IResumeService, ResumeService>();
+        services.AddScoped<IReviewService, ReviewService>();
 
         return services;
     }

@@ -59,6 +59,15 @@ public class ExceptionHandlingMiddleware
                     Status = (int)HttpStatusCode.Unauthorized,
                     Type = "https://tools.ietf.org/html/rfc7235#section-3.1"
                 }),
+            ForbiddenException => (
+                HttpStatusCode.Forbidden,
+                new ProblemDetails
+                {
+                    Title = "Forbidden",
+                    Detail = ex.Message,
+                    Status = (int)HttpStatusCode.Forbidden,
+                    Type = "https://tools.ietf.org/html/rfc7231#section-6.5.3"
+                }),
             AssistantUnavailableException => (
                 HttpStatusCode.ServiceUnavailable,
                 new ProblemDetails

@@ -15,6 +15,7 @@ public class ApplicationDbContext : DbContext, IApplicationDbContext
     public DbSet<PrepSession> PrepSessions => Set<PrepSession>();
     public DbSet<PrepQuestion> PrepQuestions => Set<PrepQuestion>();
     public DbSet<PrepAttempt> PrepAttempts => Set<PrepAttempt>();
+    public DbSet<Review> Reviews => Set<Review>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

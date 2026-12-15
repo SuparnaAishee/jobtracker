@@ -304,3 +304,8 @@
     @apply ring-2 ring-accent-500 ring-offset-2;
   }
 }
+
+@keyframes review-timer {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}

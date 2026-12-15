@@ -9,6 +9,7 @@ using JobTrackr.Application.Common.Interfaces;
 using JobTrackr.Infrastructure;
 using JobTrackr.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
 using Serilog;
@@ -44,6 +45,7 @@ foreach (var (envName, configKey) in new[]
     ("GEMINI_MODEL", "Gemini:Model"),
     ("GEMINI_MAX_OUTPUT_TOKENS", "Gemini:MaxOutputTokens"),
     ("GEMINI_TEMPERATURE", "Gemini:Temperature"),
+    ("REVIEW_ADMIN_EMAILS", "Reviews:AdminEmails"),
 })
 {
     var value = Environment.GetEnvironmentVariable(envName);
@@ -107,6 +109,31 @@ builder.Services.PostConfigure<JwtBearerOptions>(JwtBearerDefaults.Authenticatio
 });
 
 builder.Services.AddControllers();
+
+// Review submissions are anonymous, so cap them per client: 3 an hour. Behind
+// the nginx proxy every request comes from one container, so key on the client
+// address the proxy saw. X-Real-IP is overwritten by nginx; X-Forwarded-For is
+// appended to, so only its last entry is trustworthy (the first can be forged).
+builder.Services.AddRateLimiter(o =>
+{
+    o.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    o.AddPolicy("review-submit", ctx =>
+    {
+        var realIp = ctx.Request.Headers["X-Real-IP"].ToString().Trim();
+        var lastForwarded = ctx.Request.Headers["X-Forwarded-For"].ToString()
+            .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .LastOrDefault();
+        var client = realIp.Length > 0 ? realIp
+            : lastForwarded ?? ctx.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+        return System.Threading.RateLimiting.RateLimitPartition.GetFixedWindowLimiter(client, _ =>
+            new System.Threading.RateLimiting.FixedWindowRateLimiterOptions
+            {
+                PermitLimit = 3,
+                Window = TimeSpan.FromHours(1),
+                QueueLimit = 0
+            });
+    });
+});
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
 {
@@ -164,6 +191,7 @@ if (app.Environment.IsDevelopment())
 app.UseCors();
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseRateLimiter();
 app.MapControllers();
 app.MapHub<NotificationsHub>("/hubs/notifications");
 app.MapGet("/health", () => Results.Ok(new { status = "ok" })).AllowAnonymous();

@@ -32,7 +32,7 @@ export function OfferMath() {
   const fmt = (n: number) => (n >= 10 ? Math.round(n).toString() : n.toFixed(1).replace(/\.0$/, ''));
 
   return (
-    <section aria-labelledby="math-title" className="mx-auto max-w-6xl px-6 py-24">
+    <section id="offer-math" aria-labelledby="math-title" className="scroll-mt-20 mx-auto max-w-6xl px-6 py-24">
       <div className="max-w-2xl" data-reveal>
         <h2 id="math-title" className="text-3xl font-semibold text-ink-900 sm:text-[2.75rem] sm:leading-[1.05] dark:text-ink-50">
           How many applications does one offer take?
